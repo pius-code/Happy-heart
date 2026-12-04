@@ -4,12 +4,15 @@ import { useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { AlertCircle, ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 
-const reasonOptions = ["Admission enquiry", "Visit", "Others"] as const;
+const reasonOptions = ["Admission enquiry", "Visit", "Partnership & Giving", "Others"] as const;
 
 function resolveInitialReason(param: string | null): string {
   if (!param) return "Admission enquiry";
   const normalized = param.trim().toLowerCase();
   if (normalized === "visit") return "Visit";
+  if (normalized === "partnership" || normalized === "giving" || normalized === "support") {
+    return "Partnership & Giving";
+  }
   if (normalized === "others") return "Others";
   return "Admission enquiry";
 }

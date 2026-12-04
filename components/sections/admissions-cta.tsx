@@ -28,12 +28,14 @@ export default function AdmissionsCta() {
         <div className="relative px-6 py-12 text-center sm:px-10 lg:py-20">
           <h2
             id="admissions-title"
-            className="mx-auto max-w-2xl text-h2 leading-[1.2] font-semibold tracking-[-0.02em] lg:leading-[1.15]"
+            className="mx-auto max-w-3xl text-xl leading-snug font-semibold tracking-[-0.01em] sm:text-2xl lg:text-[1.75rem]"
           >
-            Give your child a happy start
+            Education is extremely important because it overcomes the negative influence of
+            superstition. The value of education lies in teaching children appropriate skills and
+            facts.
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-white/85">
-            Start an application, or book a visit to see Happy Heart for yourself.
+          <p className="mx-auto mt-4 max-w-xl font-display text-lg font-semibold text-accent-marigold">
+            Start an application today.
           </p>
 
           <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">

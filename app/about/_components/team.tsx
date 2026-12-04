@@ -1,5 +1,16 @@
+"use client";
+
+import { ArrowUpRightIcon } from "@phosphor-icons/react";
 import Image from "next/image";
 
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { Reveal, RevealItem } from "@/components/shared/reveal";
 import Kicker from "@/components/shared/kicker";
 import { team } from "@/lib/site";
@@ -13,7 +24,7 @@ const initialsColors = [
   "bg-brand-navy text-white",
 ];
 
-// "Mr Isaac Aboagye Asante" -> "IA" (skips the title, takes first and last name).
+// "Mr Isaac Asante" -> "IA" (skips the title, takes first and last name).
 function getInitials(name: string) {
   const parts = name.split(" ").slice(1);
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
@@ -35,10 +46,10 @@ export default function Team() {
         </h2>
       </Reveal>
 
-      <Reveal stagger className="mt-10 grid gap-6 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+      <Reveal stagger className="mt-10 grid gap-6 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
         {team.map((person, index) => (
           <RevealItem key={person.name} variant="card" lift>
-            <article className="h-full rounded-card bg-surface-elevated p-3 shadow-sm">
+            <article className="flex h-full flex-col rounded-card bg-surface-elevated p-3 shadow-sm">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[14px] bg-surface-sand">
                 {person.photo ? (
                   <Image
@@ -60,11 +71,42 @@ export default function Team() {
                   </div>
                 )}
               </div>
-              <div className="px-3 pt-4 pb-3">
-                <h3 className="font-display text-xl font-semibold tracking-[-0.01em]">
-                  {person.name}
-                </h3>
-                <p className="mt-1 text-sm font-medium text-brand-coral-dark">{person.role}</p>
+              <div className="flex flex-1 flex-col justify-between px-3 pt-4 pb-3">
+                <div>
+                  <h3 className="font-display text-xl font-semibold tracking-[-0.01em]">
+                    {person.name}
+                  </h3>
+                  <p className="mt-1 text-sm font-medium text-brand-coral-dark">{person.role}</p>
+                </div>
+
+                {person.bio && (
+                  <Dialog>
+                    <DialogTrigger asChild>
+                      <button
+                        type="button"
+                        className="mt-4 inline-flex items-center gap-1 self-start text-xs font-semibold text-brand-navy underline-offset-4 hover:text-brand-coral-dark hover:underline"
+                      >
+                        Read bio
+                        <ArrowUpRightIcon aria-hidden="true" className="size-3.5" />
+                      </button>
+                    </DialogTrigger>
+                    <DialogContent className="rounded-squircle border border-border-subtle bg-surface-elevated p-6 sm:max-w-lg sm:p-8">
+                      <DialogHeader>
+                        <DialogTitle className="font-display text-2xl font-bold tracking-[-0.02em] text-ink-primary">
+                          {person.name}
+                        </DialogTitle>
+                        <DialogDescription className="text-sm font-semibold text-brand-coral-dark">
+                          {person.role}
+                        </DialogDescription>
+                      </DialogHeader>
+                      <div className="space-y-3 text-sm leading-relaxed text-ink-muted">
+                        {person.bio.split("\n\n").map((paragraph) => (
+                          <p key={paragraph}>{paragraph}</p>
+                        ))}
+                      </div>
+                    </DialogContent>
+                  </Dialog>
+                )}
               </div>
             </article>
           </RevealItem>

@@ -1,8 +1,12 @@
+import { ArrowRightIcon } from "@phosphor-icons/react/ssr";
 import Image from "next/image";
+import Link from "next/link";
 
 import computerLab from "@/public/images/IMG_20240126_101836.jpg";
 import { Reveal, RevealItem } from "@/components/shared/reveal";
+import { Button } from "@/components/ui/button";
 import Kicker from "@/components/shared/kicker";
+import { routes } from "@/routes";
 import { cn } from "@/lib/utils";
 
 // On phones each card is a slide: 85% wide so the next one peeks in, and it snaps into place.
@@ -56,14 +60,23 @@ export default function Programmes() {
       aria-labelledby="programmes-title"
       className="mx-auto w-full max-w-(--container-max) px-4 py-14 sm:px-6 lg:px-8 lg:py-24"
     >
-      <Reveal className="max-w-xl">
-        <Kicker>Programmes</Kicker>
-        <h2
-          id="programmes-title"
-          className="mt-4 text-h2 leading-[1.2] font-semibold tracking-[-0.02em] lg:leading-[1.15]"
-        >
-          Four stages, one caring journey
-        </h2>
+      <Reveal className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+        <div className="max-w-xl">
+          <Kicker>Programmes</Kicker>
+          <h2
+            id="programmes-title"
+            className="mt-4 text-h2 leading-[1.2] font-semibold tracking-[-0.02em] lg:leading-[1.15]"
+          >
+            Four stages, one caring journey
+          </h2>
+        </div>
+
+        <Button asChild variant="navy" className="self-start sm:self-auto">
+          <Link href={routes.academics}>
+            Explore our curriculum
+            <ArrowRightIcon data-icon="inline-end" className="size-4" />
+          </Link>
+        </Button>
       </Reveal>
 
       {/* Phones: a swipeable row where the next card peeks in. Tablet and up: a grid. */}

@@ -72,8 +72,8 @@ export default function HeroText() {
         variants={rise}
         className="mt-10 max-w-md text-[1.0625rem] leading-normal text-ink-muted lg:text-xl"
       >
-        A warm, joyful school in {site.address.area}, {site.address.city}, guiding children from
-        Crèche all the way to Junior High School.
+        A warm, joyful school in {site.address.area}, {site.address.city}. We help your child
+        develop essential skills, guiding them from Crèche all the way to Junior High School.
       </motion.p>
 
       <motion.div

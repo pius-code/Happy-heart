@@ -22,10 +22,26 @@ export const site = {
   email: "admin@happyheart.edu.gh",
 };
 
-// Leadership listed on the previous website. Only Mr Bluie has a usable photo there.
-export const team = [
-  { name: "Mr Isaac Aboagye Asante", role: "CEO", photo: null },
-  { name: "Mrs Hariet Asante", role: "Director of Operations", photo: null },
-  { name: "Mr Kennedy Bluie", role: "Headteacher", photo: "/images/team/kennedy-bluie.jpg" },
-  { name: "Mr Fred Badu", role: "STEAM", photo: null },
+export interface TeamMember {
+  name: string;
+  role: string;
+  photo: string | null;
+  bio?: string;
+}
+
+// Leadership listed on the school website. Only Mr Bluie has a usable photo currently.
+export const team: TeamMember[] = [
+  {
+    name: "Mr Isaac Asante",
+    role: "CEO",
+    photo: null,
+    bio: "Isaac is Chief Executive Officer (CEO) of HHS providing strategic leadership in the management of the school. He provides direction in financial management and strategy, while also holding responsibility for developing frameworks and policies that support programming for our pupils.\n\nFor many years, Isaac worked in the international development space, managing large multi-year grants from donors including USAID, CIDA, DFID, and the Conrad N. Hilton Foundation, and working with organizations such as World Vision, Plan International, FHI 360, Chemonics, and Social Impact.\n\nHe holds an MSc in Strategic Management from the University of Derby, UK, and an Advanced Diploma in Management Accounting from CIMA, UK, with extensive experience across Ghana, East and West Africa, and the Middle East.",
+  },
+  {
+    name: "Mrs Harriet Asante",
+    role: "Director, School Operations",
+    photo: null,
+    bio: "Harriet is Director, School Operations and Head of School, responsible for administration and human resource development. She is the face of HHS, interacting with staff, teachers, parents, and the wider community while overseeing teacher welfare, competence, and performance.\n\nHarriet previously served as Information Manager at The British Council in Ghana. An alumnus of Kwame Nkrumah University of Science and Technology (KNUST), she also holds an MBA in Project Management from GIMPA and has worked in Ghana, the United Kingdom, and Uganda.",
+  },
+  { name: "Mr Kennedy Bluie", role: "Headteacher", photo: "/images/team/kennedy-bluie-portrait.jpg" },
 ];

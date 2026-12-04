@@ -11,6 +11,8 @@ import wa250005 from "@/public/images/IMG-20261125-WA0005.jpg";
 import campusMorning from "@/public/images/IMG_20240126_084507.jpg";
 import campusActivity from "@/public/images/IMG_20240126_101836.jpg";
 import culturalMoment from "@/public/images/WhatsApp Image 2022-03-02 at 10.59.35 AM (7).jpeg";
+import img2 from "@/public/images/img2.jpeg";
+import vid12Img from "@/public/images/vid12.jpeg";
 
 interface GalleryItemBase {
   id: string;
@@ -35,6 +37,127 @@ export interface GalleryVideoItem extends GalleryItemBase {
 export type GalleryItem = GalleryImageItem | GalleryVideoItem;
 
 export const galleryItems: GalleryItem[] = [
+  // New uploads (04 Dec 2026)
+  {
+    type: "image",
+    id: "img-dec04-2",
+    src: img2,
+    alt: "Happy Heart School pupils during a school moment",
+    title: "Campus Highlight",
+    caption: "Joyful moments from our Happy Heart community.",
+    dateLabel: "04 DEC 2026",
+    aspect: "portrait",
+  },
+  {
+    type: "video",
+    id: "vid-dec04-1",
+    videoSrc: "/videos/vid1.mp4",
+    title: "School Highlight 1",
+    caption: "Life and learning at Happy Heart School.",
+    dateLabel: "04 DEC 2026",
+    aspect: "portrait",
+  },
+  {
+    type: "video",
+    id: "vid-dec04-2",
+    videoSrc: "/videos/vid2.mp4",
+    title: "School Highlight 2",
+    caption: "Pupils engaged in school activities.",
+    dateLabel: "04 DEC 2026",
+    aspect: "square",
+  },
+  {
+    type: "video",
+    id: "vid-dec04-3",
+    videoSrc: "/videos/vid3.mp4",
+    title: "School Highlight 3",
+    caption: "Energy and smiles around campus.",
+    dateLabel: "04 DEC 2026",
+    aspect: "landscape",
+  },
+  {
+    type: "video",
+    id: "vid-dec04-4",
+    videoSrc: "/videos/vid4.mp4",
+    title: "School Highlight 4",
+    caption: "A closer look at our school day.",
+    dateLabel: "04 DEC 2026",
+    aspect: "portrait",
+  },
+  {
+    type: "video",
+    id: "vid-dec04-5",
+    videoSrc: "/videos/vid5.mp4",
+    title: "School Highlight 5",
+    caption: "Learning and growing together.",
+    dateLabel: "04 DEC 2026",
+    aspect: "square",
+  },
+  {
+    type: "video",
+    id: "vid-dec04-6",
+    videoSrc: "/videos/vid6.mp4",
+    title: "School Highlight 6",
+    caption: "Pupils sharing their day at Happy Heart.",
+    dateLabel: "04 DEC 2026",
+    aspect: "landscape",
+  },
+  {
+    type: "video",
+    id: "vid-dec04-7",
+    videoSrc: "/videos/vid7.mp4",
+    title: "School Highlight 7",
+    caption: "Active minds and happy hearts.",
+    dateLabel: "04 DEC 2026",
+    aspect: "portrait",
+  },
+  {
+    type: "video",
+    id: "vid-dec04-8",
+    videoSrc: "/videos/vid8.mp4",
+    title: "School Highlight 8",
+    caption: "Memorable campus moments in motion.",
+    dateLabel: "04 DEC 2026",
+    aspect: "square",
+  },
+  {
+    type: "video",
+    id: "vid-dec04-9",
+    videoSrc: "/videos/vid9.mp4",
+    title: "School Highlight 9",
+    caption: "Classroom and playground highlights.",
+    dateLabel: "04 DEC 2026",
+    aspect: "landscape",
+  },
+  {
+    type: "video",
+    id: "vid-dec04-10",
+    videoSrc: "/videos/vid10.mp4",
+    title: "School Highlight 10",
+    caption: "Celebrating everyday life at Happy Heart.",
+    dateLabel: "04 DEC 2026",
+    aspect: "portrait",
+  },
+  {
+    type: "video",
+    id: "vid-dec04-11",
+    videoSrc: "/videos/vid11.mp4",
+    title: "School Highlight 11",
+    caption: "Students enjoying their school community.",
+    dateLabel: "04 DEC 2026",
+    aspect: "square",
+  },
+  {
+    type: "image",
+    id: "img-dec04-12",
+    src: vid12Img,
+    alt: "Happy Heart School pupils together on campus",
+    title: "Campus Snapshot",
+    caption: "Capturing everyday moments at Happy Heart School.",
+    dateLabel: "04 DEC 2026",
+    aspect: "landscape",
+  },
+
   // New uploads (25 Nov 2026)
   {
     type: "video",

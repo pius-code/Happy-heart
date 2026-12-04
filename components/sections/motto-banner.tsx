@@ -10,12 +10,12 @@ import { routes } from "@/routes";
 
 const mottoLines = [
   {
-    text: "We grow,",
+    text: "We grow.",
     className: "text-accent-emerald -rotate-2",
     delay: 0.05,
   },
   {
-    text: "We learn,",
+    text: "We learn.",
     className: "pl-6 sm:pl-20 lg:pl-36 text-brand-navy rotate-1",
     delay: 0.25,
   },

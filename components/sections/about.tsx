@@ -47,7 +47,7 @@ export default function About() {
 
           <blockquote className="mt-8 border-l-4 border-accent-marigold pl-5">
             <p className="font-display text-2xl font-semibold tracking-[-0.01em] text-ink-primary">
-              We grow, we learn, we serve.
+              We grow. We learn. We serve.
             </p>
             <footer className="mt-1 text-sm text-ink-muted">Our school motto</footer>
           </blockquote>

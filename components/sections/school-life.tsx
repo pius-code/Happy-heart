@@ -103,12 +103,20 @@ export default function SchoolLife() {
             <p className="max-w-md font-display text-2xl leading-snug font-semibold tracking-[-0.01em] lg:text-[1.75rem]">
               From Cultural Day to computer lessons, see what a day at Happy Heart looks like.
             </p>
-            <Button asChild variant="navy" className="self-start">
-              <Link href={routes.gallery}>
-                Visit the gallery
-                <ArrowRightIcon data-icon="inline-end" className="size-4" />
-              </Link>
-            </Button>
+            <div className="flex flex-wrap items-center gap-3">
+              <Button asChild variant="navy">
+                <Link href={routes.studentLife}>
+                  Explore student life
+                  <ArrowRightIcon data-icon="inline-end" className="size-4" />
+                </Link>
+              </Button>
+              <Button asChild variant="glass">
+                <Link href={routes.gallery}>
+                  Visit the gallery
+                  <ArrowRightIcon data-icon="inline-end" className="size-4" />
+                </Link>
+              </Button>
+            </div>
           </RevealItem>
         </div>
       </Reveal>

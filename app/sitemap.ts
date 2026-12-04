@@ -8,8 +8,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     routes.home,
     routes.about,
+    routes.academics,
+    routes.studentLife,
     routes.admissions,
     routes.gallery,
+    routes.support,
     routes.contact,
   ];
 

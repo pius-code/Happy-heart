@@ -1,5 +1,6 @@
 import HappyHeartBanner from "@/components/sections/happy-heart-banner";
 import AdmissionsCta from "@/components/sections/admissions-cta";
+import WhyChooseUs from "@/components/sections/why-choose-us";
 import MottoBanner from "@/components/sections/motto-banner";
 import SchoolLife from "@/components/sections/school-life";
 import Programmes from "@/components/sections/programmes";
@@ -35,6 +36,7 @@ export default function HomePage() {
       <Programmes />
       <About />
       <SchoolLife />
+      <WhyChooseUs />
       <AdmissionsCta />
       <HappyHeartBanner />
     </>

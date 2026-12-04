@@ -14,6 +14,7 @@ const PRUNE_INTERVAL_MS = 60 * 1000;
 const ALLOWED_INQUIRY_TYPES = new Set([
   "Admission enquiry",
   "Visit",
+  "Partnership & Giving",
   "Others",
   "Admissions",
   "Website Enquiry",

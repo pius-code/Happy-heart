@@ -16,7 +16,7 @@ export default function SiteFooter() {
         <div className="flex flex-col gap-4">
           <Logo showName nameClassName="text-white text-xl" />
           <p className="max-w-xs text-sm leading-relaxed text-white/80">
-            We grow, we learn, we serve. {site.ageRange}.
+            We grow. We learn. We serve. {site.ageRange}.
           </p>
         </div>
 
