@@ -6,13 +6,97 @@ interface DetailRow {
   value: string;
 }
 
-interface ContactPayload {
-  name?: string;
-  email?: string;
-  phone?: string;
-  inquiryType?: string;
-  message?: string;
-  details?: DetailRow[];
+const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000; // 15 minutes
+const RATE_LIMIT_MAX = 5;
+const MAX_TRACKED_IPS = 10_000;
+const PRUNE_INTERVAL_MS = 60 * 1000;
+
+const ALLOWED_INQUIRY_TYPES = new Set([
+  "Admission enquiry",
+  "Visit",
+  "Others",
+  "Admissions",
+  "Website Enquiry",
+]);
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+interface RateLimitEntry {
+  count: number;
+  resetAt: number;
+}
+
+const rateLimitStore = new Map<string, RateLimitEntry>();
+let lastPruneAt = Date.now();
+
+function pruneExpiredEntries(now: number) {
+  if (now - lastPruneAt < PRUNE_INTERVAL_MS) return;
+  lastPruneAt = now;
+  for (const [key, entry] of rateLimitStore) {
+    if (entry.resetAt <= now) {
+      rateLimitStore.delete(key);
+    }
+  }
+}
+
+function getClientIp(req: Request): string {
+  const forwarded = req.headers.get("x-forwarded-for");
+  if (forwarded) {
+    const first = forwarded.split(",")[0]?.trim();
+    if (first) return first;
+  }
+  return req.headers.get("x-real-ip")?.trim() || "unknown";
+}
+
+function checkRateLimit(ip: string): { limited: boolean; retryAfterSeconds: number } {
+  const now = Date.now();
+  pruneExpiredEntries(now);
+
+  const existing = rateLimitStore.get(ip);
+  if (!existing || existing.resetAt <= now) {
+    if (!existing && rateLimitStore.size >= MAX_TRACKED_IPS) {
+      const oldestKey = rateLimitStore.keys().next().value;
+      if (oldestKey !== undefined) {
+        rateLimitStore.delete(oldestKey);
+      }
+    }
+    rateLimitStore.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+    return { limited: false, retryAfterSeconds: 0 };
+  }
+
+  existing.count += 1;
+  if (existing.count > RATE_LIMIT_MAX) {
+    return {
+      limited: true,
+      retryAfterSeconds: Math.max(1, Math.ceil((existing.resetAt - now) / 1000)),
+    };
+  }
+
+  return { limited: false, retryAfterSeconds: 0 };
+}
+
+function sanitizeSingleLine(value: unknown, maxLength: number): string {
+  if (typeof value !== "string") return "";
+  return value.replace(/[\r\n]+/g, " ").trim().slice(0, maxLength);
+}
+
+function sanitizeMultiLine(value: unknown, maxLength: number): string {
+  if (typeof value !== "string") return "";
+  return value.replace(/\r\n/g, "\n").trim().slice(0, maxLength);
+}
+
+function parseDetails(raw: unknown): DetailRow[] {
+  if (!Array.isArray(raw)) return [];
+  const rows: DetailRow[] = [];
+  for (const item of raw.slice(0, 20)) {
+    if (!item || typeof item !== "object" || Array.isArray(item)) continue;
+    const record = item as Record<string, unknown>;
+    const label = sanitizeSingleLine(record.label, 60);
+    const value = sanitizeSingleLine(record.value, 300);
+    if (label && value) {
+      rows.push({ label, value });
+    }
+  }
+  return rows;
 }
 
 function escapeHtml(value: string): string {
@@ -196,18 +280,65 @@ function buildHtmlEmail({
 
 export async function POST(req: Request) {
   try {
-    const body = (await req.json()) as ContactPayload;
-    const name = body.name?.trim() ?? "";
-    const email = body.email?.trim() ?? "";
-    const phone = body.phone?.trim() ?? "";
-    const inquiryType = body.inquiryType?.trim() || "Website Enquiry";
-    const message = body.message?.trim() ?? "";
-    const details = Array.isArray(body.details) ? body.details : [];
+    const clientIp = getClientIp(req);
+    const rateLimit = checkRateLimit(clientIp);
+    if (rateLimit.limited) {
+      return NextResponse.json(
+        { error: "Too many messages sent. Please wait a few minutes and try again." },
+        {
+          status: 429,
+          headers: { "Retry-After": String(rateLimit.retryAfterSeconds) },
+        },
+      );
+    }
+
+    let rawBody: unknown;
+    try {
+      rawBody = await req.json();
+    } catch {
+      return NextResponse.json({ error: "Invalid request payload." }, { status: 400 });
+    }
+
+    if (!rawBody || typeof rawBody !== "object" || Array.isArray(rawBody)) {
+      return NextResponse.json({ error: "Invalid request payload." }, { status: 400 });
+    }
+
+    const body = rawBody as Record<string, unknown>;
+
+    // Silent honeypot drop for automated bots
+    if (typeof body.website === "string" && body.website.trim().length > 0) {
+      return NextResponse.json({ success: true });
+    }
+
+    const name = sanitizeSingleLine(body.name, 100);
+    const email = sanitizeSingleLine(body.email, 254);
+    const phone = sanitizeSingleLine(body.phone, 30);
+    const rawInquiryType = sanitizeSingleLine(body.inquiryType, 50);
+    const inquiryType = ALLOWED_INQUIRY_TYPES.has(rawInquiryType)
+      ? rawInquiryType
+      : "Website Enquiry";
+    const message = sanitizeMultiLine(body.message, 5000);
+    const details = parseDetails(body.details);
 
     if (!name || (!email && !phone) || !message) {
       return NextResponse.json(
         { error: "Please provide your name, a contact email or phone number, and a message." },
         { status: 400 },
+      );
+    }
+
+    if (email && !EMAIL_REGEX.test(email)) {
+      return NextResponse.json(
+        { error: "Please provide a valid email address." },
+        { status: 400 },
+      );
+    }
+
+    if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS) {
+      console.error("SMTP configuration missing: SMTP_HOST, SMTP_USER, or SMTP_PASS is unset.");
+      return NextResponse.json(
+        { error: "Failed to send message. Please try again or reach us on WhatsApp." },
+        { status: 500 },
       );
     }
 

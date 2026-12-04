@@ -21,6 +21,7 @@ export default function ContactForm() {
   const [email, setEmail] = useState("");
   const [reason, setReason] = useState(() => resolveInitialReason(searchParams.get("reason")));
   const [message, setMessage] = useState("");
+  const [website, setWebsite] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -42,6 +43,7 @@ export default function ContactForm() {
           email: email.trim(),
           inquiryType: reason,
           message: message.trim(),
+          website,
         }),
       });
 
@@ -71,6 +73,22 @@ export default function ContactForm() {
       />
 
       <form onSubmit={handleSubmit} className="space-y-5 p-6 sm:p-8 lg:p-10">
+        {/* Invisible honeypot field to catch bots without hurting UX */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden opacity-0"
+        >
+          <label htmlFor="contact-website">Website</label>
+          <input
+            id="contact-website"
+            name="website"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
+          />
+        </div>
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div className="space-y-2">
             <label

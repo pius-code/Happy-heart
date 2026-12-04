@@ -36,6 +36,7 @@ export default function AdmissionForm() {
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [notes, setNotes] = useState("");
+  const [website, setWebsite] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -68,6 +69,7 @@ export default function AdmissionForm() {
             { label: "Preferred Term", value: section || "Not specified" },
             { label: "Parent / Guardian", value: guardianName.trim() },
           ],
+          website,
         }),
       });
 
@@ -100,6 +102,22 @@ export default function AdmissionForm() {
       <div aria-hidden="true" className="h-2 w-full bg-[url('/svg/kente-trim.svg')] bg-repeat-x" />
 
       <form onSubmit={handleSubmit} className="space-y-8 p-6 sm:p-8 lg:p-10">
+        {/* Invisible honeypot field to catch bots without hurting UX */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden opacity-0"
+        >
+          <label htmlFor="adm-website">Website</label>
+          <input
+            id="adm-website"
+            name="website"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
+          />
+        </div>
         {/* Student Information */}
         <div>
           <h3 className="font-display text-xl font-semibold tracking-[-0.01em] text-ink-primary sm:text-2xl">
