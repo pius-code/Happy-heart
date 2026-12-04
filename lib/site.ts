@@ -20,6 +20,17 @@ export const site = {
     whatsappHref: "https://wa.me/233554414948",
   },
   email: "admin@happyheart.edu.gh",
+  giving: {
+    bank: {
+      bankName: "Ecobank",
+      accountName: "HAPPY HEART SCHOOL LTD",
+      accountNumber: "1441002327550",
+    },
+    momo: {
+      accountNumber: "0248717606",
+      accountName: "Happy Heart School Ltd",
+    },
+  },
 };
 
 export interface TeamMember {

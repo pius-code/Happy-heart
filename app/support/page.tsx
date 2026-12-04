@@ -13,6 +13,7 @@ import {
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import GivingChannels from "@/components/support/giving-channels";
 import KenteSlideText from "@/components/shared/kente-slide-text";
 import { Reveal, RevealItem } from "@/components/shared/reveal";
 import PageIntro from "@/components/shared/page-intro";
@@ -191,8 +192,9 @@ export default function SupportPage() {
                 Ready to support a child or partner with us?
               </h2>
               <p className="mt-4 text-base leading-relaxed text-ink-muted">
-                Reach out to our school administration directly to arrange a sponsorship, request
-                bank or Mobile Money transfer details, or discuss a gift-in-kind.
+                Use the bank or Mobile Money details below to send your gift directly, or reach out
+                to our school administration to arrange a sponsorship, request reports, or discuss a
+                gift-in-kind.
               </p>
             </div>
 
@@ -219,6 +221,8 @@ export default function SupportPage() {
               </Button>
             </div>
           </div>
+
+          <GivingChannels />
         </Reveal>
       </section>
     </>
